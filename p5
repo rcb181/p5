@@ -1,0 +1,22 @@
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+x = np.random.rand(100)
+
+X_train = x[:50].reshape(-1,1)
+y_train = np.where(x[:50] <= 0.5, 1, 2)
+
+X_test = x[50:].reshape(-1,1)
+
+K = [1,2,3,4,5,20,30]
+
+for k in K:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print(f"\nResults for k = {k}")
+    print(y_pred)
+plt.plot(X_test, y_pred)
+plt.show()
